@@ -35,7 +35,7 @@ fail() {
 }
 
 rm -rf /usr/share/plymouth/themes/arch-os
-cp -rT src /usr/share/plymouth/themes/arch-os
+cp -RT src /usr/share/plymouth/themes/arch-os
 plymouth-set-default-theme arch-os
 echo 'KEYMAP=us' >/etc/vconsole.conf
 
