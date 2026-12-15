@@ -14,5 +14,5 @@ sha256sums=('{{SHA256}}')
 
 package() {
     cd "${pkgname}-${pkgver}"
-    install -Dm644 src/* -t "${pkgdir}/usr/share/plymouth/themes/arch-os"
+    install -Dm644 theme/* -t "${pkgdir}/usr/share/plymouth/themes/arch-os"
 }

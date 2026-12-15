@@ -5,7 +5,7 @@ Every change comes back to `main` as one squash commit under its pull request ti
 ## Commands
 
 ```
-make theme         # images of src/ out of assets/ and the installed plymouth
+make theme         # images of theme/ out of the SVGs in src/ and the installed plymouth
 make lint          # shellcheck
 ```
 
@@ -15,9 +15,9 @@ sudo pacman -S --needed imagemagick librsvg plymouth shellcheck
 
 ## Rules
 
-- `src/` is the theme as installed. Its images come from `make theme`, never from an editor
+- `theme/` is the theme as installed. Its images come from `make theme`, never from an editor
 - `keymap-render.png` has to match the installed plymouth, so `make theme` runs after its update
-- The Arch OS ISO patches `[boot-up]` and `TitleVerticalAlignment` in `src/arch-os.plymouth`. Both stay
+- The Arch OS ISO patches `[boot-up]` and `TitleVerticalAlignment` in `theme/arch-os.plymouth`. Both stay
 
 **Note:** _Nothing is tested automatically. Look at the splash in a virtual machine before a merge._
 
