@@ -9,7 +9,7 @@ IMAGE := archlinux:base-devel-20261011.0.609700@sha256:061679925e5d5028f2df9395d
 PACKAGES        := shellcheck actionlint zizmor imagemagick librsvg plymouth
 RENDER_PACKAGES := plymouth gtk3 xorg-server-xvfb xorg-xwd xdotool imagemagick
 
-.PHONY: all theme check lint theme-check aur-check render banner packages github clean
+.PHONY: all theme check lint theme-check aur-check render packages clean
 
 all: theme
 
@@ -21,7 +21,7 @@ theme:
 check: lint theme-check aur-check
 
 lint:
-	shellcheck tools/*.sh docs/*.sh
+	shellcheck tools/*.sh
 	actionlint
 	zizmor --offline --quiet .github/workflows
 
@@ -53,18 +53,8 @@ render:
 		'pacman -Syu --noconfirm --needed $(RENDER_PACKAGES) >/dev/null && /repo/tools/render.sh /out; \
 		status=$$?; chown -R $(shell id -u):$(shell id -g) /out; exit $$status'
 
-# docs/banner.png out of make render.
-banner: render
-	docs/banner.sh
-
 packages:
 	@echo $(PACKAGES) $(RENDER_PACKAGES)
-
-# The repository's settings on GitHub, out of .github/settings/, by murkl/workflows
-# checked out next to this project. Run by hand as an admin: a workflow may not
-# change the rules it is held to.
-github:
-	../workflows/settings/settings.sh
 
 clean:
 	rm -rf target
