@@ -2,9 +2,9 @@
 
 all: theme
 
-# The images of src/ out of assets/ and the spinner theme of the installed plymouth.
+# The images of theme/ out of the SVGs in src/ and the installed plymouth.
 theme:
-	assets/build.sh
+	src/render.sh
 
 lint:
-	shellcheck assets/*.sh aur/*.sh
+	shellcheck src/*.sh aur/*.sh

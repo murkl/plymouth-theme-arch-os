@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Renders the images of src/ in the colors of src/arch-os.plymouth: the logo
-# and the field out of assets/, the spinner, icons and keymap labels out of the
-# installed plymouth, and the end animation.
+# Renders the images of theme/ in the colors of theme/arch-os.plymouth: the logo
+# and the field out of the SVGs in src/, the spinner, icons and keymap labels
+# out of the installed plymouth, and the end animation.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-out=src
+out=theme
 
 # keymap-render.png has to match the label offsets compiled into this plymouth.
 SPINNER=/usr/share/plymouth/themes/spinner
@@ -15,9 +15,9 @@ PNG=(-strip -define 'png:exclude-chunks=date,time')
 # A color of the theme as rrggbb. Opaque, as the end animation fades into it.
 color() {
     local hex
-    hex="$(sed -n "s/^$1=0x\([0-9a-f]\{6\}\)ff$/\1/p" src/arch-os.plymouth)"
+    hex="$(sed -n "s/^$1=0x\([0-9a-f]\{6\}\)ff$/\1/p" theme/arch-os.plymouth)"
     if [ -z "$hex" ]; then
-        echo "build: src/arch-os.plymouth has no $1=0xrrggbbff" >&2
+        echo "render: theme/arch-os.plymouth has no $1=0xrrggbbff" >&2
         exit 1
     fi
     echo "$hex"
@@ -35,12 +35,12 @@ fractions() {
     done
 }
 
-rsvg-convert -s <(printf 'path { fill: #%s; }\n' "$foreground") assets/watermark.svg |
+rsvg-convert -s <(printf 'path { fill: #%s; }\n' "$foreground") src/logo.svg |
     magick png:- "${PNG[@]}" "PNG32:${out}/watermark.png"
 
 # two-step draws lock.png left of entry.png, so one field is cut in two.
 LOCK=8
-rsvg-convert -s <(printf 'rect { fill: #%s; }\n' "$field") assets/field.svg |
+rsvg-convert -s <(printf 'rect { fill: #%s; }\n' "$field") src/field.svg |
     magick png:- \( +clone -crop "${LOCK}x+0+0" +repage "${PNG[@]}" -write "PNG32:${out}/lock.png" +delete \) \
         -crop "+${LOCK}+0" +repage "${PNG[@]}" "PNG32:${out}/entry.png"
 

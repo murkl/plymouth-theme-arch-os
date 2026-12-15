@@ -12,7 +12,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 # aur/PKGBUILD stamped for the tag's source tarball, its .SRCINFO, and the
-# package. makepkg refuses root. Read back: the package installs src/ file for
+# package. makepkg refuses root. Read back: the package installs theme/ file for
 # file.
 build() {
     local version="$1" tarball sum
@@ -28,7 +28,7 @@ build() {
     cp "${work}/.SRCINFO" "$out"
     runuser -u builder -- makepkg --dir "$out" --nodeps --noconfirm
     bsdtar -xf "$out"/*.pkg.tar.zst -C "$work"
-    diff -r "${work}/usr/share/plymouth/themes/arch-os" src
+    diff -r "${work}/usr/share/plymouth/themes/arch-os" theme
 }
 
 # The built package in place of what the AUR has. The host key is the one whose
