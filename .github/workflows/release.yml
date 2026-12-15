@@ -17,7 +17,7 @@ jobs:
     container: archlinux:base-devel
     environment: aur
     permissions:
-      contents: write  # the release and its tarball
+      contents: write  # the release
     env:
       VERSION: ${{ github.ref_name }}
     steps:
@@ -31,20 +31,15 @@ jobs:
         with:
           persist-credentials: false
 
-      # The checkout belongs to the runner's user, not root.
-      - run: |
-          name="plymouth-theme-arch-os-${VERSION}"
-          git -c safe.directory="$PWD" archive --prefix="${name}/" -o "${name}.tar.gz" HEAD
-          tools/aur.sh build "$VERSION" "${name}.tar.gz" package
+      - run: aur/release.sh build "$VERSION"
 
       - run: |
           gh release view "$VERSION" >/dev/null 2>&1 ||
             gh release create "$VERSION" --verify-tag --latest --title "$VERSION" --generate-notes
-          gh release upload "$VERSION" "plymouth-theme-arch-os-${VERSION}.tar.gz" --clobber
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
 
-      - run: tools/aur.sh push package
+      - run: aur/release.sh push
         env:
           AUR_SSH_KEY: ${{ secrets.AUR_SSH_KEY }}

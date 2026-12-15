@@ -2,9 +2,9 @@
 
 all: theme
 
-# src/ out of art/ and the spinner theme of the installed plymouth.
+# The images of src/ out of assets/ and the spinner theme of the installed plymouth.
 theme:
-	tools/assets.sh src
+	assets/build.sh
 
 lint:
-	shellcheck tools/*.sh
+	shellcheck assets/*.sh aur/*.sh
