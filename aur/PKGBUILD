@@ -1,5 +1,5 @@
 # Maintainer: murkl <murkl@users.noreply.github.com>
-# Stamped by tools/aur.sh at a release. The placeholders are filled there.
+# Stamped by aur/release.sh at a release, which fills the placeholders.
 
 pkgname=plymouth-theme-arch-os
 pkgver={{VERSION}}
@@ -9,7 +9,7 @@ arch=('any')
 url='https://github.com/murkl/plymouth-theme-arch-os'
 license=('GPL-2.0-or-later')
 depends=('plymouth' 'adwaita-fonts')
-source=("${url}/releases/download/${pkgver}/${pkgname}-${pkgver}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('{{SHA256}}')
 
 package() {

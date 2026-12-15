@@ -5,7 +5,7 @@ Every change comes back to `main` as one squash commit under its pull request ti
 ## Commands
 
 ```
-make theme         # src/ out of art/ and the installed plymouth
+make theme         # images of src/ out of assets/ and the installed plymouth
 make lint          # shellcheck
 ```
 
@@ -23,7 +23,7 @@ sudo pacman -S --needed imagemagick librsvg plymouth shellcheck
 
 ## Releasing
 
-A version tag on an up-to-date `main` releases. The run publishes the release with the notes GitHub generates and the source tarball, then pushes the AUR package with `AUR_SSH_KEY` of the environment `aur`.
+A version tag on an up-to-date `main` releases. The run publishes the release with the notes GitHub generates, then pushes the AUR package with `AUR_SSH_KEY` of the environment `aur`.
 
 ```
 git tag 1.1.0 && git push origin 1.1.0
