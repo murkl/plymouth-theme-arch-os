@@ -25,10 +25,15 @@
 
 ## Installation
 
-Install the theme from the **[AUR](https://aur.archlinux.org/packages/plymouth-theme-arch-os)** with paru or yay, then make it the theme, which rebuilds the initramfs:
+Install the theme from the **[AUR](https://aur.archlinux.org/packages/plymouth-theme-arch-os)** with paru or yay:
 
 ```sh
 paru -S plymouth-theme-arch-os
+```
+
+Make it the theme, which rebuilds the initramfs:
+
+```sh
 sudo plymouth-set-default-theme -R arch-os
 ```
 
@@ -36,4 +41,4 @@ sudo plymouth-set-default-theme -R arch-os
 
 <br>
 
-<p align="center"><sub>Copyright © Moritz Schaal. Licensed under <a href="../LICENSE">GPL-2.0-or-later</a>. The Arch Linux logo is a trademark of Arch Linux, used under its <a href="https://terms.archlinux.org/docs/trademark-policy/">trademark policy</a>.</sub></p>
+<p align="center"><sub>Copyright © <a href="https://moritz-schaal.de">Moritz Schaal</a>. Licensed under <a href="../LICENSE">GPL-2.0-or-later</a>. The Arch Linux logo is a trademark of Arch Linux, used under its <a href="https://terms.archlinux.org/docs/trademark-policy/">trademark policy</a>.</sub></p>
