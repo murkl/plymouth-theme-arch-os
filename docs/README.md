@@ -31,7 +31,7 @@ Install the theme from the **[AUR](https://aur.archlinux.org/packages/plymouth-t
 paru -S plymouth-theme-arch-os
 ```
 
-Make it the theme, which rebuilds the initramfs:
+Set the theme and rebuild the initramfs:
 
 ```sh
 sudo plymouth-set-default-theme -R arch-os

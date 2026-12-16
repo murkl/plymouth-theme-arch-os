@@ -6,11 +6,11 @@ Every task runs through `make`.
 
 | Command | Does |
 | --- | --- |
-| `make deps` | Install the build tools |
-| `make build` | Render `src/assets/` into `src/theme/` |
-| `make lint` | Check the scripts |
-| `make package VERSION=1.1.0` | Build the AUR package for a tag |
-| `make publish` | Push the package to the AUR |
+| `make deps` | Installs the build tools |
+| `make build` | Renders `src/assets/` into `src/theme/` |
+| `make lint` | Checks the scripts |
+| `make package VERSION=1.1.0` | Builds the AUR package for a tag |
+| `make publish` | Pushes the package to the AUR |
 
 **Note:** _`sudo make install` installs the theme by hand, `sudo make uninstall` removes it again._
 
@@ -33,7 +33,7 @@ Every pull request lands on `main` as one squash commit under its title.
 
 ## Releasing
 
-Pushing a version tag on an up-to-date `main` releases. The release workflow runs `make package` and `make publish`, then creates the GitHub release with generated notes.
+Push a version tag on an up-to-date `main` to release. The release workflow runs `make package` and `make publish`, then creates the GitHub release with generated notes.
 
 ```
 git tag 1.1.0 && git push origin 1.1.0
