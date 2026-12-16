@@ -9,9 +9,10 @@ Every task runs through `make`.
 | `make deps` | Install the build tools |
 | `make build` | Render `src/assets/` into `src/theme/` |
 | `make lint` | Check the scripts |
-| `sudo make install` | Install `src/theme/` as the theme `arch-os` |
 | `make package VERSION=1.1.0` | Build the AUR package for a tag |
 | `make publish` | Push the package to the AUR |
+
+**Note:** _`sudo make install` installs the theme by hand, `sudo make uninstall` removes it again._
 
 ## Rules
 
