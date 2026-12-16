@@ -1,33 +1,42 @@
 # Contributing
 
-Every change comes back to `main` as one squash commit under its pull request title, in **[Conventional Commits](https://www.conventionalcommits.org)**, as a short phrase a user understands, such as `fix: the spinner fades with the logo`. The release notes list these titles.
-
 ## Commands
 
-```
-make theme         # images of theme/ out of the SVGs in src/ and the installed plymouth
-make lint          # shellcheck
-```
+Every task runs through `make`.
 
 ```
-sudo pacman -S --needed imagemagick librsvg plymouth shellcheck
+make deps                    # install the build tools
+make build                   # render src/assets/ into src/theme/
+make lint                    # check the scripts
+make package VERSION=1.1.0   # build the AUR package for a tag
+make publish                 # push the package to the AUR
 ```
 
 ## Rules
 
-- `theme/` is the theme as installed. Its images come from `make theme`, never from an editor
-- `keymap-render.png` has to match the installed plymouth, so `make theme` runs after its update
-- The Arch OS ISO patches `[boot-up]` and `TitleVerticalAlignment` in `theme/arch-os.plymouth`. Both stay
+Every change follows these rules.
 
-**Note:** _Nothing is tested automatically. Look at the splash in a virtual machine before a merge._
+- Edit the SVGs in `src/assets/` or the colors in `src/theme/arch-os.plymouth`, then run `make build`. The images in `src/theme/` are never edited by hand
+- Run `make build` after a Plymouth update, since `keymap-render.png` comes from the installed Plymouth
+- Keep `[boot-up]` and `TitleVerticalAlignment` in `src/theme/arch-os.plymouth`, the Arch OS ISO patches both
+
+**Note:** _Nothing tests the splash automatically. Check it in a virtual machine before a merge._
+
+## Workflow
+
+Every pull request lands on `main` as one squash commit under its title.
+
+- Titles follow **[Conventional Commits](https://www.conventionalcommits.org)** as a short phrase a user understands, such as `fix: the spinner fades with the logo`
+- The release notes list these titles
 
 ## Releasing
 
-A version tag on an up-to-date `main` releases. The run publishes the release with the notes GitHub generates, then pushes the AUR package with `AUR_SSH_KEY` of the environment `aur`.
+Pushing a version tag on an up-to-date `main` releases. The release workflow runs `make package` and `make publish`, then creates the GitHub release with generated notes.
 
 ```
 git tag 1.1.0 && git push origin 1.1.0
 ```
 
-- `fix:` raises the patch, `feat:` the minor, `feat!:` the major version
-- A Publish that failed runs again with **Re-run failed jobs**. Tags never move, so a fix after a release is a new version
+- Choose the version by the titles since the last tag: `fix:` raises the patch, `feat:` the minor, `feat!:` the major version
+- Restart a failed release with **Re-run failed jobs**
+- Tags never move. A fix after a release gets a new version
