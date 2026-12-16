@@ -1,4 +1,4 @@
-.PHONY: all build deps lint install package publish clean
+.PHONY: all build deps lint install uninstall package publish clean
 
 # The tag a release builds.
 VERSION ?=
@@ -20,6 +20,9 @@ lint:
 
 install:
 	install -Dm644 src/theme/* -t "$(DESTDIR)$(PREFIX)/share/plymouth/themes/arch-os"
+
+uninstall:
+	rm -rf "$(DESTDIR)$(PREFIX)/share/plymouth/themes/arch-os"
 
 # The AUR package of the pushed tag VERSION. Read back: it installs src/theme/
 # file for file.
