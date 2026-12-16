@@ -4,14 +4,14 @@
 
 Every task runs through `make`.
 
-```
-make deps                    # install the build tools
-make build                   # render src/assets/ into src/theme/
-make lint                    # check the scripts
-sudo make install            # install src/theme/ as the theme arch-os
-make package VERSION=1.1.0   # build the AUR package for a tag
-make publish                 # push the package to the AUR
-```
+| Command | Does |
+| --- | --- |
+| `make deps` | Install the build tools |
+| `make build` | Render `src/assets/` into `src/theme/` |
+| `make lint` | Check the scripts |
+| `sudo make install` | Install `src/theme/` as the theme `arch-os` |
+| `make package VERSION=1.1.0` | Build the AUR package for a tag |
+| `make publish` | Push the package to the AUR |
 
 ## Rules
 
