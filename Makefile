@@ -1,7 +1,9 @@
-.PHONY: all build deps lint package publish clean
+.PHONY: all build deps lint install package publish clean
 
 # The tag a release builds.
 VERSION ?=
+# Plymouth reads themes from /usr/share/plymouth/themes alone.
+PREFIX  ?= /usr
 
 all: build
 
@@ -15,6 +17,9 @@ deps:
 
 lint:
 	shellcheck src/*.sh aur/*.sh
+
+install:
+	install -Dm644 src/theme/* -t "$(DESTDIR)$(PREFIX)/share/plymouth/themes/arch-os"
 
 # The AUR package of the pushed tag VERSION. Read back: it installs src/theme/
 # file for file.

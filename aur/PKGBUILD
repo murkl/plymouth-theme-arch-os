@@ -1,4 +1,4 @@
-# Maintainer: murkl <murkl@users.noreply.github.com>
+# Maintainer: Moritz Schaal <22978275+murkl@users.noreply.github.com>
 # Stamped by aur/release.sh at a release, which fills the placeholders.
 
 pkgname=plymouth-theme-arch-os
@@ -14,5 +14,5 @@ sha256sums=('{{SHA256}}')
 
 package() {
     cd "${pkgname}-${pkgver}"
-    install -Dm644 src/theme/* -t "${pkgdir}/usr/share/plymouth/themes/arch-os"
+    make DESTDIR="$pkgdir" PREFIX=/usr install
 }

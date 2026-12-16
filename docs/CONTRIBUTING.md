@@ -8,6 +8,7 @@ Every task runs through `make`.
 make deps                    # install the build tools
 make build                   # render src/assets/ into src/theme/
 make lint                    # check the scripts
+sudo make install            # install src/theme/ as the theme arch-os
 make package VERSION=1.1.0   # build the AUR package for a tag
 make publish                 # push the package to the AUR
 ```
