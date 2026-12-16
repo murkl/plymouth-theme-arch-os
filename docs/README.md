@@ -27,12 +27,12 @@
 From the **[AUR](https://aur.archlinux.org/packages/plymouth-theme-arch-os)**, with paru or yay:
 
 ```sh
-paru -S plymouth-theme-arch-os
-sudo plymouth-set-default-theme -R arch-os
+paru -S plymouth-theme-arch-os               # install the theme
+sudo plymouth-set-default-theme -R arch-os   # make arch-os the theme, rebuild the initramfs
 ```
 
 **Note:** _Plymouth has to be set up first. **[➜ Arch Wiki](https://wiki.archlinux.org/title/Plymouth)**_
 
 <br>
 
-<p align="center"><sub>The Arch Linux logo is a trademark of Arch Linux, used under its <a href="https://terms.archlinux.org/docs/trademark-policy/">trademark policy</a>.</sub></p>
+<p align="center"><sub>Licensed under <a href="../LICENSE">GPL-2.0-or-later</a>. The Arch Linux logo is a trademark of Arch Linux, used under its <a href="https://terms.archlinux.org/docs/trademark-policy/">trademark policy</a>.</sub></p>
