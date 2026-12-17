@@ -38,7 +38,3 @@ sudo plymouth-set-default-theme -R arch-os
 ```
 
 **Note:** _Plymouth has to be set up first. **[➜ Arch Wiki](https://wiki.archlinux.org/title/Plymouth)**_
-
-<br>
-
-<p align="center"><sub>Copyright © <a href="https://moritz-schaal.de">Moritz Schaal</a>. Licensed under <a href="../LICENSE">GPL-2.0-or-later</a>. The Arch Linux logo is a trademark of Arch Linux, used under its <a href="https://terms.archlinux.org/docs/trademark-policy/">trademark policy</a>.</sub></p>
