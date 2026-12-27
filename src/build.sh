@@ -23,11 +23,10 @@ color() {
     echo "$hex"
 }
 background="$(color BackgroundStartColor)"
-accent="$(color ProgressBarForegroundColor)"
+foreground="$(color ProgressBarForegroundColor)"
 field="$(color ProgressBarBackgroundColor)"
 text="$(color ConsoleLogTextColor)"
-# No key of two-step holds these.
-foreground=eceff4
+# No key of two-step holds this.
 warning=ebcb8b
 # The keyboard layout is secondary to the prompt.
 QUIET=.65
@@ -44,19 +43,18 @@ size() {
     magick identify -format "%$1" "${out}/$2"
 }
 
-# The gap from the logo to the field is the logo's height by the golden ratio, the
-# spinner sits on the field's centre. two-step centres them on the screen like the
-# logo, so each image is padded on top until its content hangs there.
+# The field and the spinner share a centre, the logo's height times the golden
+# ratio below that of the logo. two-step centres them on the screen like the logo,
+# so each image is padded on top until its content hangs there.
 below() {
     magick "${out}/$1" -background none -gravity south \
-        -extent "$(size w "$1")x$((logo_h + 2 * GAP + field_h + $(size h "$1")))" "${PNG[@]}" "PNG32:${out}/$1"
+        -extent "$(size w "$1")x$((2 * DROP + $(size h "$1")))" "${PNG[@]}" "PNG32:${out}/$1"
 }
 
 svg logo "path { fill: #${foreground}; }" | png watermark.png
 svg keyboard "path { fill: #${text}; fill-opacity: ${QUIET}; }" | png keyboard.png
 svg capslock "path { fill: #${warning}; }" | png capslock.png
-logo_h="$(size h watermark.png)"
-GAP=$((logo_h * 62 / 100))
+DROP=$(($(size h watermark.png) * 1618 / 1000))
 # two-step puts a message 10 points under the spinner frame. Padded evenly to
 # this height, the frame keeps the message clear of the spinner.
 FRAME=56
@@ -89,7 +87,7 @@ magick -quiet "$KEYMAP" -colorspace gray -channel RGB -level "0,${ink}%" -colors
 rm -f "$out"/throbber-*.png
 for ((i = 0; i < FPS; i++)); do
     frame="$(printf 'throbber-%04d.png' "$((i + 1))")"
-    svg spinner ".track { stroke: #${field}; } .arc { stroke: #${accent}; transform: rotate($((i * 360 / FPS))deg); }" |
+    svg spinner ".track { stroke: #${field}; } .arc { stroke: #${foreground}; transform: rotate($((i * 360 / FPS))deg); }" |
         magick png:- -background none -gravity center -extent "%[w]x${FRAME}" "${PNG[@]}" "PNG32:${out}/${frame}"
     below "$frame"
 done
