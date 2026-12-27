@@ -23,9 +23,12 @@ color() {
     echo "$hex"
 }
 background="$(color BackgroundStartColor)"
-foreground="$(color ProgressBarForegroundColor)"
+accent="$(color ProgressBarForegroundColor)"
 field="$(color ProgressBarBackgroundColor)"
 text="$(color ConsoleLogTextColor)"
+# No key of two-step holds these.
+foreground=eceff4
+warning=ebcb8b
 # The keyboard layout is secondary to the prompt.
 QUIET=.65
 
@@ -51,7 +54,7 @@ below() {
 
 svg logo "path { fill: #${foreground}; }" | png watermark.png
 svg keyboard "path { fill: #${text}; fill-opacity: ${QUIET}; }" | png keyboard.png
-svg capslock "path { fill: #${foreground}; }" | png capslock.png
+svg capslock "path { fill: #${warning}; }" | png capslock.png
 logo_h="$(size h watermark.png)"
 GAP=$((logo_h * 14 / 15))
 # two-step puts a message 10 points under the spinner frame. Padded evenly to
@@ -86,7 +89,7 @@ magick -quiet "$KEYMAP" -colorspace gray -channel RGB -level "0,${ink}%" -colors
 rm -f "$out"/throbber-*.png
 for ((i = 0; i < FPS; i++)); do
     frame="$(printf 'throbber-%04d.png' "$((i + 1))")"
-    svg spinner ".track { stroke: #${field}; } .arc { stroke: #${foreground}; transform: rotate($((i * 360 / FPS))deg); }" |
+    svg spinner ".track { stroke: #${field}; } .arc { stroke: #${accent}; transform: rotate($((i * 360 / FPS))deg); }" |
         magick png:- -background none -gravity center -extent "%[w]x${FRAME}" "${PNG[@]}" "PNG32:${out}/${frame}"
     below "$frame"
 done
