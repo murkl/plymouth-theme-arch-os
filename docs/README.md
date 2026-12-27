@@ -10,7 +10,7 @@
   <a href="https://github.com/murkl/arch-os"><img src="https://img.shields.io/static/v1?label=made%20for&message=Arch%20OS&color=5e81ac&style=flat-square" alt="Made for Arch OS"></a>
   <a href="https://aur.archlinux.org/packages/plymouth-theme-arch-os"><img src="https://img.shields.io/aur/version/plymouth-theme-arch-os?style=flat-square&label=aur&color=5e81ac" alt="AUR version"></a>
   <a href="https://github.com/murkl/plymouth-theme-arch-os/releases/latest"><img src="https://img.shields.io/github/v/release/murkl/plymouth-theme-arch-os?style=flat-square&label=release&color=5e81ac" alt="Latest release"></a>
-  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-5e81ac?style=flat-square" alt="License"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/github/license/murkl/plymouth-theme-arch-os?style=flat-square&color=5e81ac" alt="License"></a>
 </p>
 
 </div>
