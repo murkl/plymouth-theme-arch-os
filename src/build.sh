@@ -26,6 +26,8 @@ background="$(color BackgroundStartColor)"
 foreground="$(color ProgressBarForegroundColor)"
 field="$(color ProgressBarBackgroundColor)"
 text="$(color ConsoleLogTextColor)"
+# No key of two-step holds this.
+warning=ebcb8b
 # The keyboard layout is secondary to the prompt.
 QUIET=.65
 
@@ -41,19 +43,18 @@ size() {
     magick identify -format "%$1" "${out}/$2"
 }
 
-# The field sits 14/15 of the logo's height below it, the spinner on the field's
-# centre. two-step centres them on the screen like the logo, so each image is
-# padded on top until its content hangs there.
+# The field and the spinner share a centre, the logo's height times the golden
+# ratio below that of the logo. two-step centres them on the screen like the logo,
+# so each image is padded on top until its content hangs there.
 below() {
     magick "${out}/$1" -background none -gravity south \
-        -extent "$(size w "$1")x$((logo_h + 2 * GAP + field_h + $(size h "$1")))" "${PNG[@]}" "PNG32:${out}/$1"
+        -extent "$(size w "$1")x$((2 * DROP + $(size h "$1")))" "${PNG[@]}" "PNG32:${out}/$1"
 }
 
 svg logo "path { fill: #${foreground}; }" | png watermark.png
 svg keyboard "path { fill: #${text}; fill-opacity: ${QUIET}; }" | png keyboard.png
-svg capslock "path { fill: #${foreground}; }" | png capslock.png
-logo_h="$(size h watermark.png)"
-GAP=$((logo_h * 14 / 15))
+svg capslock "path { fill: #${warning}; }" | png capslock.png
+DROP=$(($(size h watermark.png) * 1618 / 1000))
 # two-step puts a message 10 points under the spinner frame. Padded evenly to
 # this height, the frame keeps the message clear of the spinner.
 FRAME=56

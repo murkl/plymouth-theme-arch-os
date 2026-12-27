@@ -1,3 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="34">
-  <rect width="380" height="34" rx="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="34">
+  <!-- As wide as the prompt for the disk of Arch OS: Please enter passphrase for disk root (cryptroot) -->
+  <rect width="368" height="34" rx="4"/>
 </svg>

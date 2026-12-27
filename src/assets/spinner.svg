@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26">
-  <g transform="translate(13 13)" fill="none" stroke-width="2.5">
-    <circle class="track" r="10.75"/>
-    <circle class="arc" r="10.75" stroke-linecap="round" stroke-dasharray="16.886 50.658"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+  <g transform="translate(12 12)" fill="none" stroke-width="4.6">
+    <circle class="track" r="9.7"/>
+    <circle class="arc" r="9.7" stroke-linecap="round" stroke-dasharray="15 45.95"/>
   </g>
 </svg>
